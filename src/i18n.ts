@@ -1,0 +1,53 @@
+// Each entry: [Arabic, Hebrew, English]
+const T = {
+  dashboard: ['الرئيسية','ראשי','Home'], scan: ['مسح فاتورة','סריקה','Scan'], history: ['السجل','היסטוריה','History'],
+  summary: ['الملخص','סיכום','Summary'], settings: ['الإعدادات','הגדרות','Settings'], admin: ['الإدارة','ניהול','Admin'],
+  tagline: ['صوّر الفاتورة، ونحن نرتب مصاريفك','צלמו קבלה, אנחנו נסדר את ההוצאות','Snap a receipt, we organize your spending'],
+  email: ['البريد الإلكتروني','אימייל','Email'], password: ['كلمة المرور (8 أحرف على الأقل)','סיסמה (לפחות 8 תווים)','Password (at least 8 characters)'],
+  signIn: ['تسجيل الدخول','התחברות','Sign in'], signUp: ['إنشاء حساب','הרשמה','Create account'], signOut: ['تسجيل الخروج','התנתקות','Sign out'],
+  forgot: ['نسيت كلمة المرور؟','שכחתם סיסמה?','Forgot password?'], sendReset: ['أرسل رابط الاستعادة','שליחת קישור לאיפוס','Send reset link'],
+  checkEmail: ['تفقّد بريدك الإلكتروني للمتابعة','בדקו את האימייל להמשך','Check your email to continue'],
+  newPassword: ['كلمة مرور جديدة','סיסמה חדשה','New password'], changePassword: ['تغيير كلمة المرور','שינוי סיסמה','Change password'],
+  saved: ['تم الحفظ','נשמר','Saved'], back: ['رجوع','חזרה','Back'],
+  privacy: ['تُرسل صورة الفاتورة إلى Google Gemini لقراءتها. في الخطة المجانية قد تستخدمها Google لتحسين خدماتها، فلا تصوّر معلومات حساسة. يمكنك دائماً الإدخال يدوياً.','תמונת הקבלה נשלחת ל-Google Gemini לקריאה. בתוכנית החינמית Google עשויה להשתמש בה לשיפור שירותיה, לכן אל תצלמו מידע רגיש. תמיד אפשר להזין ידנית.','Receipt photos are sent to Google Gemini to be read. On the free plan Google may use them to improve its services, so avoid sensitive information. You can always enter expenses by hand.'],
+  agree: ['أوافق على ذلك','אני מסכים/ה','I agree'],
+  thisMonth: ['مصاريف هذا الشهر','הוצאות החודש','Spent this month'], total: ['المجموع','סה"כ','Total'], count: ['عدد العمليات','מספר פעולות','Transactions'],
+  recent: ['آخر المصاريف','הוצאות אחרונות','Recent expenses'], empty: ['لا توجد مصاريف بعد','אין עדיין הוצאות','No expenses yet'],
+  camera: ['التقط صورة','צילום','Take photo'], gallery: ['اختر من الصور','בחירה מהגלריה','Choose image'], manual: ['إدخال يدوي','הזנה ידנית','Enter manually'],
+  reading: ['جارٍ قراءة الفاتورة…','קורא את הקבלה…','Reading receipt…'],
+  review: ['راجع البيانات قبل الحفظ','בדקו את הפרטים לפני שמירה','Check the details before saving'],
+  notReceipt: ['لم أتعرف على فاتورة في الصورة، عبّئ البيانات يدوياً','לא זוהתה קבלה בתמונה, מלאו ידנית','No receipt detected, please fill in by hand'],
+  foreign: ['العملة على الفاتورة','המטבע בקבלה','Currency on the receipt'], toIls: ['أدخل المبلغ بالشيكل','הזינו את הסכום בשקלים','enter the amount in shekels'],
+  e_limit: ['وصلت للحد اليومي (20 مسحاً). أدخل يدوياً أو حاول غداً','הגעתם למכסה היומית (20). הזינו ידנית או נסו מחר','Daily limit reached (20 scans). Enter manually or try tomorrow'],
+  e_busy: ['خدمة القراءة مشغولة، عبّئ يدوياً أو حاول لاحقاً','שירות הקריאה עמוס, מלאו ידנית או נסו שוב','The reader is busy, fill in by hand or retry later'],
+  e_ai: ['تعذرت القراءة، عبّئ البيانات يدوياً','הקריאה נכשלה, מלאו ידנית','Could not read it, please fill in by hand'],
+  e_image: ['تعذر فتح الصورة','לא ניתן לפתוח את התמונה','Could not open that image'],
+  error: ['حدث خطأ، حاول مرة أخرى','אירעה שגיאה, נסו שוב','Something went wrong, try again'],
+  badLogin: ['البريد أو كلمة المرور غير صحيحة','אימייל או סיסמה שגויים','Wrong email or password'],
+  offline: ['لا يوجد اتصال بالإنترنت','אין חיבור לאינטרנט','You are offline'],
+  merchant: ['المتجر','בית העסק','Merchant'], amount: ['المبلغ (₪)','סכום (₪)','Amount (₪)'], date: ['التاريخ','תאריך','Date'],
+  category: ['التصنيف','קטגוריה','Category'], note: ['ملاحظة','הערה','Note'], save: ['حفظ','שמירה','Save'], cancel: ['إلغاء','ביטול','Cancel'],
+  del: ['حذف','מחיקה','Delete'], confirmDel: ['متأكد من الحذف؟','למחוק?','Delete this?'], edit: ['تعديل المصروف','עריכת הוצאה','Edit expense'],
+  viewReceipt: ['عرض الفاتورة','הצגת הקבלה','View receipt'],
+  search: ['ابحث بالمتجر أو التصنيف','חיפוש לפי עסק או קטגוריה','Search merchant or category'], all: ['كل التصنيفات','כל הקטגוריות','All categories'],
+  from: ['من تاريخ','מתאריך','From'], to: ['إلى تاريخ','עד תאריך','To'], clear: ['مسح الفلاتر','ניקוי סינון','Clear filters'], exportCsv: ['تصدير CSV','ייצוא CSV','Export CSV'],
+  month: ['الشهر','חודש','Month'], allTime: ['كل الفترات','כל התקופות','All time'],
+  language: ['اللغة','שפה','Language'], appearance: ['المظهر','מראה','Appearance'], light: ['فاتح','בהיר','Light'], dark: ['داكن','כהה','Dark'],
+  install: ['ثبّت التطبيق على جهازك','התקינו את האפליקציה','Install the app'],
+  iosInstall: ['على الآيفون: افتح الموقع في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»','באייפון: פתחו ב-Safari, לחצו על שיתוף ואז "הוספה למסך הבית"','On iPhone: open in Safari, tap Share, then “Add to Home Screen”'],
+  otherInstall: ['من قائمة المتصفح اختر «تثبيت التطبيق»','בתפריט הדפדפן בחרו "התקנת אפליקציה"','In your browser menu choose “Install app”'],
+  deleteAccount: ['حذف حسابي وكل بياناتي','מחיקת החשבון וכל הנתונים','Delete my account and all data'],
+  confirmAccount: ['سيُحذف حسابك وكل بياناتك نهائياً. متابعة؟','החשבון וכל הנתונים יימחקו לצמיתות. להמשיך?','Your account and all data will be permanently deleted. Continue?'],
+  online: ['متصلون الآن','מחוברים עכשיו','Online now'], registered: ['مستخدمون مسجلون','משתמשים רשומים','Registered users'],
+  confirmed: ['أكّدوا بريدهم','אימתו אימייל','Confirmed email'], activeDay: ['نشطون آخر 24 ساعة','פעילים ב-24 שעות','Active in 24h'],
+  newWeek: ['جدد هذا الأسبوع','חדשים השבוע','New this week'], refresh: ['يتحدث كل 15 ثانية','מתעדכן כל 15 שניות','Updates every 15 seconds'],
+  loading: ['جارٍ التحميل…','טוען…','Loading…'],
+  groceries: ['طعام وبقالة','מזון ומכולת','Food & Groceries'], dining: ['مطاعم وقهوة','מסעדות וקפה','Dining & Coffee'], transport: ['مواصلات','תחבורה','Transportation'],
+  bills: ['فواتير وخدمات','חשבונות','Bills & Utilities'], shopping: ['تسوق','קניות','Shopping'], health: ['صحة','בריאות','Health'], education: ['تعليم','לימודים','Education'], other: ['أخرى','אחר','Other'],
+} satisfies Record<string, [string, string, string]>
+
+export type Key = keyof typeof T
+export type Lang = 'ar' | 'he' | 'en'
+export const LANGS: [Lang, string][] = [['ar','العربية'],['he','עברית'],['en','English']]
+export const translate = (lang: Lang, k: Key) => T[k][lang === 'ar' ? 0 : lang === 'he' ? 1 : 2]
+export const locale = (lang: Lang) => ({ ar: 'ar-u-nu-latn', he: 'he-IL', en: 'en-GB' })[lang]
