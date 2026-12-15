@@ -13,9 +13,10 @@ import ExpensePage from './pages/ExpensePage'
 import Summary from './pages/Summary'
 import Settings from './pages/Settings'
 import Admin from './pages/Admin'
+import Work from './pages/Work'
+import Assistant from './pages/Assistant'
 import './styles.css'
 
-// Marks this user as online every minute while the app is visible
 function usePresence(userId?: string) {
   useEffect(() => {
     if (!userId) return
@@ -67,7 +68,16 @@ function App() {
   if (!session) return <Auth />
   if (recovery) return <Recovery done={() => setRecovery(false)} />
 
-  const links = [['/', '🏠', 'dashboard'], ['/history', '🧾', 'history'], ['/scan', '📷', 'scan'], ['/summary', '📊', 'summary'], ['/settings', '⚙️', 'settings']] as const
+  const links = [
+    ['/', '🏠', 'dashboard'],
+    ['/history', '🧾', 'history'],
+    ['/scan', '📷', 'scan'],
+    ['/work', '💼', 'work'],
+    ['/assistant', '🤖', 'assistant'],
+    ['/summary', '📊', 'summary'],
+    ['/settings', '⚙️', 'settings'],
+  ] as const
+
   return (
     <div className="shell">
       <nav>
@@ -85,6 +95,8 @@ function App() {
             <Route path="/scan" element={<Scan />} />
             <Route path="/history" element={<History />} />
             <Route path="/expense/:id" element={<ExpensePage />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/assistant" element={<Assistant />} />
             <Route path="/summary" element={<Summary />} />
             <Route path="/settings" element={<Settings email={session.user.email ?? ''} />} />
             <Route path="/admin" element={admin ? <Admin /> : admin === null ? <p className="muted">{t('loading')}</p> : <Navigate to="/" replace />} />
