@@ -77,9 +77,10 @@ export default function Dashboard() {
     e.preventDefault()
     const val = Number(budgetInput)
     if (!Number.isFinite(val) || val < 0) return
+    const rounded = Math.round(val * 100) / 100
     setSavingBudget(true)
     try {
-      await saveMonthBudget(monthKey, val)
+      await saveMonthBudget(monthKey, rounded)
       const updated = await loadBudgets()
       setBudgets(updated)
       setEditingBudget(false)
@@ -127,9 +128,9 @@ export default function Dashboard() {
               type="number"
               inputMode="decimal"
               min="0"
-              step="1"
+              step="0.01"
               required
-              placeholder="5000"
+              placeholder="5000.00"
               value={budgetInput}
               onChange={(e) => setBudgetInput(e.target.value)}
             />
