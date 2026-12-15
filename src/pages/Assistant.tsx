@@ -4,6 +4,20 @@ import { loadBudgets, loadExpenses, loadJobsAndShifts, resolveMonthBudget, supab
 
 type Msg = { role: 'user' | 'assistant'; text: string }
 
+function CleanText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+          return <strong key={idx}>{part.slice(2, -2)}</strong>
+        }
+        return <span key={idx}>{part.replace(/\*/g, '')}</span>
+      })}
+    </>
+  )
+}
+
 export default function Assistant() {
   const { t, lang } = useApp()
   const [messages, setMessages] = useState<Msg[]>([])
@@ -45,25 +59,42 @@ export default function Assistant() {
   async function ask(question: string) {
     const q = question.trim()
     if (!q || busy) return
-    const nextMsgs: Msg[] = [...messages, { role: 'user', text: q }]
-    setMessages(nextMsgs)
+    const historySnapshot = messages
+    setMessages([...historySnapshot, { role: 'user', text: q }, { role: 'assistant', text: '' }])
     setInput('')
     setBusy(true)
+
     try {
       const { data } = await supabase.auth.getSession()
       const res = await fetch('/api/ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token}` },
-        body: JSON.stringify({ mode: 'chat', message: q, history: messages, context: contextData, lang }),
+        body: JSON.stringify({ mode: 'chat', message: q, history: historySnapshot, context: contextData, lang }),
       })
-      const r = await res.json()
-      if (!res.ok) {
-        setMessages([...nextMsgs, { role: 'assistant', text: t(r.error === 'limit' ? 'e_limit' : 'e_ai') }])
-      } else {
-        setMessages([...nextMsgs, { role: 'assistant', text: r.reply }])
+
+      if (!res.ok || !res.body) {
+        let errCode = 'e_ai'
+        try {
+          const r = await res.json()
+          if (r.error === 'limit') errCode = 'e_limit'
+        } catch { /* ignore */ }
+        setMessages([...historySnapshot, { role: 'user', text: q }, { role: 'assistant', text: t(errCode as any) }])
+        setBusy(false)
+        return
+      }
+
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      let accumulated = ''
+
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        accumulated += decoder.decode(value, { stream: true })
+        setMessages([...historySnapshot, { role: 'user', text: q }, { role: 'assistant', text: accumulated }])
       }
     } catch {
-      setMessages([...nextMsgs, { role: 'assistant', text: t(navigator.onLine ? 'e_ai' : 'offline') }])
+      setMessages([...historySnapshot, { role: 'user', text: q }, { role: 'assistant', text: t(navigator.onLine ? 'e_ai' : 'offline') }])
     }
     setBusy(false)
   }
@@ -92,11 +123,10 @@ export default function Assistant() {
 
         {messages.map((m, i) => (
           <div key={i} className={`bubble ${m.role === 'user' ? 'me' : 'ai'}`}>
-            {m.text}
+            {m.text ? <CleanText text={m.text} /> : <span className="pulse">…</span>}
           </div>
         ))}
 
-        {busy && <div className="bubble ai pulse">…</div>}
         <div ref={bottomRef} />
       </div>
 
