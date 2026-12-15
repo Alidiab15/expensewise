@@ -75,8 +75,9 @@ export default function Dashboard() {
 
   async function handleSaveBudget(e: FormEvent) {
     e.preventDefault()
-    const val = Number(budgetInput)
-    if (!Number.isFinite(val) || val < 0) return
+    const normalized = budgetInput.trim().replace(',', '.')
+    const val = Number(normalized)
+    if (!normalized || !Number.isFinite(val) || val < 0) return
     const rounded = Math.round(val * 100) / 100
     setSavingBudget(true)
     try {
@@ -84,7 +85,7 @@ export default function Dashboard() {
       const updated = await loadBudgets()
       setBudgets(updated)
       setEditingBudget(false)
-    } catch { alert(t('error')) }
+    } catch (err: any) { alert(`${t('error')}: ${err?.message || ''}`) }
     setSavingBudget(false)
   }
 
@@ -125,10 +126,8 @@ export default function Dashboard() {
         {editingBudget ? (
           <form className="actions" onSubmit={handleSaveBudget}>
             <input
-              type="number"
+              type="text"
               inputMode="decimal"
-              min="0"
-              step="0.01"
               required
               placeholder="5000.00"
               value={budgetInput}
@@ -145,51 +144,4 @@ export default function Dashboard() {
               </b>
             </div>
             <div className="bar" style={{ height: 10 }}>
-              <i style={{ width: `${pct}%`, background: barColor }} />
-            </div>
-          </>
-        ) : (
-          <p className="muted small">{t('setBudgetHint')}</p>
-        )}
-
-        {income > 0 && (
-          <div className="between" style={{ borderTop: '1px solid var(--line)', paddingTop: 10 }}>
-            <span className="muted">{t('netBalance')}</span>
-            <b style={{ color: income - spent >= 0 ? '#10b981' : '#f43f5e' }}>{money(income - spent)}</b>
-          </div>
-        )}
-      </section>
-
-      {/* AI Smart Suggestions */}
-      <section className="card form">
-        <div className="between">
-          <b>✨ {t('aiSuggestions')}</b>
-          <button type="button" className="link" disabled={loadingTips} onClick={() => fetchTips(true)}>
-            ↻ {t('refreshTips')}
-          </button>
-        </div>
-        {loadingTips && <p className="muted pulse">{t('analyzingData')}</p>}
-        {!loadingTips && tips && tips.length > 0 && (
-          <div className="tips-list">
-            {tips.map((tip, idx) => (
-              <div key={idx} className="tip-item">
-                <span className="tip-ico">{tip.icon || '💡'}</span>
-                <div className="grow">
-                  <b>{tip.title}</b>
-                  <p className="muted small">{tip.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {monthExpenses.length > 0 && <Breakdown rows={monthExpenses} />}
-
-      <h2>{t('recent')}</h2>
-      <div className="card list">
-        {rows.length ? rows.slice(0, 5).map((e) => <Row key={e.id} e={e} />) : <p className="muted pad">{t('empty')}</p>}
-      </div>
-    </>
-  )
-}
+              <i style={{ width:
