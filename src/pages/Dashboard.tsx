@@ -144,4 +144,57 @@ export default function Dashboard() {
               </b>
             </div>
             <div className="bar" style={{ height: 10 }}>
-              <i style={{ width:
+              <i style={{ width: `${pct}%`, background: barColor }} />
+            </div>
+          </>
+        ) : (
+          <p className="muted">{t('noBudget')}</p>
+        )}
+      </section>
+
+      {/* AI Insights Card */}
+      <section className="card form">
+        <div className="between">
+          <b>✨ {t('aiInsights')}</b>
+          <button type="button" className="btn small-btn" disabled={loadingTips} onClick={() => fetchTips(true)}>
+            {loadingTips ? '...' : '🔄'}
+          </button>
+        </div>
+        {tips && tips.length > 0 ? (
+          <div className="list">
+            {tips.map((tip, i) => (
+              <div key={i} className="row">
+                <span className="ico">{tip.icon}</span>
+                <div>
+                  <b>{tip.title}</b>
+                  <small className="muted">{tip.detail}</small>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="muted">{loadingTips ? '...' : t('noData')}</p>
+        )}
+      </section>
+
+      <section className="card">
+        <h2>{t('breakdown')}</h2>
+        <Breakdown rows={monthExpenses} />
+      </section>
+
+      <section className="card">
+        <div className="between">
+          <h2>{t('recent')}</h2>
+          <Link to="/expenses">{t('seeAll')}</Link>
+        </div>
+        {monthExpenses.length ? (
+          <div className="list">
+            {monthExpenses.slice(0, 5).map((e) => <Row key={e.id} e={e} />)}
+          </div>
+        ) : (
+          <p className="muted">{t('noData')}</p>
+        )}
+      </section>
+    </>
+  )
+}
