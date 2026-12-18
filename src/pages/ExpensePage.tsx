@@ -5,6 +5,10 @@ import { supabase, type Expense } from '../lib'
 import { ExpenseForm, type Draft } from '../ExpenseForm'
 import { Status } from '../ui'
 
+function normalizeMerchant(name: string) {
+  return name.trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
 export default function ExpensePage() {
   const { id } = useParams()
   const { t } = useApp()
@@ -21,6 +25,21 @@ export default function ExpensePage() {
   async function save(d: Draft) {
     const { error } = await supabase.from('expenses').update({ ...d, amount: Number(d.amount), note: d.note || null }).eq('id', e!.id)
     if (error) throw error
+
+    // حفظ قاعدة المتجر في ذاكرة المستخدم لاستخدامها مستقبلاً
+    const merchantKey = normalizeMerchant(d.merchant)
+    if (merchantKey && d.category) {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        await supabase.from('merchant_categories').upsert({
+          user_id: user.id,
+          merchant_key: merchantKey,
+          category: d.category,
+          updated_at: new Date().toISOString(),
+        })
+      }
+    }
+
     nav('/history')
   }
   async function remove() {
