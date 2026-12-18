@@ -95,6 +95,26 @@ const T = {
   sickDay4: ['يوم مرضي 4+ (100%)','יום מחלה 4+ (100%)','Sick day 4+ (100%)'],
   startTime: ['بداية الوردية','שעת התחלה','Start time'],
   endTime: ['نهاية الوردية','שעת סיום','End time'],
+
+  applePay: ['ربط Apple Pay','חיבור Apple Pay','Apple Pay'],
+  copy: ['نسخ','העתקה','Copy'], copied: ['تم النسخ','הועתק','Copied'],
+  apIntro: ['كل عملية دفع بـ Apple Pay تُضاف تلقائياً إلى مصاريفك. اربط مرة واحدة فقط من تطبيق الاختصارات على الآيفون.','כל תשלום ב-Apple Pay יתווסף אוטומטית להוצאות שלכם. מחברים פעם אחת מאפליקציית קיצורי הדרך באייפון.','Every Apple Pay payment is added to your expenses automatically. Set it up once from the Shortcuts app on your iPhone.'],
+  apEndpoint: ['رابط الإرسال (URL)','כתובת השליחה (URL)','Endpoint URL'],
+  apToken: ['رمزك الشخصي (Token)','הטוקן האישי שלכם','Your personal token'],
+  apGenerate: ['إنشاء الرمز','יצירת טוקן','Generate token'],
+  apRegenerate: ['إنشاء رمز جديد','יצירת טוקן חדש','Generate new token'],
+  apShowOnce: ['انسخ الرمز الآن، لن يُعرض مرة أخرى. لا تشاركه مع أحد.','העתיקו את הטוקן עכשיו, הוא לא יוצג שוב. אל תשתפו אותו עם אף אחד.','Copy the token now, it will not be shown again. Do not share it with anyone.'],
+  apHasToken: ['لديك رمز فعّال. لأسباب أمنية لا يمكن عرضه مرة أخرى؛ أنشئ رمزاً جديداً إذا فقدته (الرمز القديم سيتوقف).','יש לכם טוקן פעיל. מטעמי אבטחה אי אפשר להציג אותו שוב; צרו טוקן חדש אם איבדתם אותו (הישן יפסיק לעבוד).','You have an active token. For security it cannot be shown again; generate a new one if you lost it (the old one stops working).'],
+  apTokenConfirm: ['سيتوقف الرمز القديم عن العمل. متابعة؟','הטוקן הישן יפסיק לעבוד. להמשיך?','The old token will stop working. Continue?'],
+  apSteps: ['خطوات الإعداد على الآيفون','שלבי ההגדרה באייפון','Setup steps on iPhone'],
+  apStep1: ['الاختصارات ← الأتمتة ← + ← المحفظة (Wallet) ← اختر بطاقاتك ← فعّل «تشغيل فوراً».','קיצורי דרך ← אוטומציה ← + ← ארנק (Wallet) ← בחרו כרטיסים ← הפעילו "הרץ מיד".','Shortcuts → Automation → + → Wallet → pick your cards → turn on “Run Immediately”.'],
+  apStep2: ['أضف إجراء «Get Contents of URL» والصق الرابط أعلاه، والطريقة POST.','הוסיפו פעולה "Get Contents of URL", הדביקו את הכתובת למעלה ושיטה POST.','Add the “Get Contents of URL” action, paste the URL above, and set Method to POST.'],
+  apStep3: ['اجعل Request Body من نوع JSON وأضف الحقول الثلاثة الموضحة أدناه.','הגדירו Request Body מסוג JSON והוסיפו את שלושת השדות שלמטה.','Set Request Body to JSON and add the three fields shown below.'],
+  apStep4: ['احفظ الأتمتة. في المرة القادمة التي تدفع فيها بالبطاقة ستظهر العملية هنا تلقائياً.','שמרו. בתשלום הבא בכרטיס ההוצאה תופיע כאן אוטומטית.','Save it. On your next card payment the expense will appear here automatically.'],
+  apFields: ['حقول JSON','שדות JSON','JSON fields'],
+  apFToken: ['الرمز الذي أنشأته أعلاه (Text)','הטוקן שיצרתם למעלה (Text)','the token you generated above (Text)'],
+  apFMerchant: ['Shortcut Input ← Merchant (Text)','Shortcut Input ← Merchant (Text)','Shortcut Input ← Merchant (Text)'],
+  apFAmount: ['Shortcut Input ← Amount (Number)','Shortcut Input ← Amount (Number)','Shortcut Input ← Amount (Number)'],
 } satisfies Record<string, [string, string, string]>
 
 export type Key = keyof typeof T
