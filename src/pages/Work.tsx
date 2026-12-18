@@ -284,7 +284,7 @@ export default function Work() {
                 ))}
               </div>
             ) : (
-              <p className="muted">{t('noData')}</p>
+              <p className="muted">{t('No shifts yet')}</p>
             )}
           </section>
         </>
