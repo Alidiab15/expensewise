@@ -10,7 +10,7 @@ import Dashboard from './pages/Dashboard'
 import Scan from './pages/Scan'
 import History from './pages/History'
 import ExpensePage from './pages/ExpensePage'
-import Summary from './pages/Summary'
+import ApplePay from './pages/ApplePay'
 import Settings from './pages/Settings'
 import Admin from './pages/Admin'
 import Work from './pages/Work'
@@ -74,7 +74,7 @@ function App() {
     ['/scan', '📷', 'scan'],
     ['/work', '💼', 'work'],
     ['/assistant', '🤖', 'assistant'],
-    ['/summary', '📊', 'summary'],
+    ['/apple-pay', '💳', 'applePay'],
     ['/settings', '⚙️', 'settings'],
   ] as const
 
@@ -97,7 +97,7 @@ function App() {
             <Route path="/expense/:id" element={<ExpensePage />} />
             <Route path="/work" element={<Work />} />
             <Route path="/assistant" element={<Assistant />} />
-            <Route path="/summary" element={<Summary />} />
+            <Route path="/apple-pay" element={<ApplePay />} />
             <Route path="/settings" element={<Settings email={session.user.email ?? ''} />} />
             <Route path="/admin" element={admin ? <Admin /> : admin === null ? <p className="muted">{t('loading')}</p> : <Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
