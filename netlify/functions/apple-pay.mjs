@@ -11,6 +11,13 @@ function parseAmount(v) {
   return Number.isFinite(n) ? n : 0
 }
 
+function normalizeMerchant(name) {
+  return String(name ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+}
+
 export default async (request) => {
   if (request.method !== 'POST') return json({ error: 'method' }, 405)
 
@@ -34,16 +41,28 @@ export default async (request) => {
   if (!amount || amount <= 0 || amount > 1_000_000) return json({ error: 'invalid_amount' }, 400)
 
   const merchant = String(body.merchant || 'Apple Pay').trim().slice(0, 120) || 'Apple Pay'
+  const merchantKey = normalizeMerchant(merchant)
+
+  // فحص ذاكرة المتاجر لهذا المستخدم قبل الحفظ
+  let category = 'other'
+  const { data: savedRule } = await db
+    .from('merchant_categories')
+    .select('category')
+    .eq('user_id', owner.user_id)
+    .eq('merchant_key', merchantKey)
+    .maybeSingle()
+  if (savedRule?.category) category = savedRule.category
+
   const { error } = await db.from('expenses').insert({
     user_id: owner.user_id,
     merchant,
     amount,
     spent_on: new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }),
-    category: 'other',
+    category,
     note: 'Apple Pay (Auto)',
   })
   if (error) return json({ error: 'server' }, 500)
-  return json({ ok: true, merchant, amount })
+  return json({ ok: true, merchant, amount, category })
 }
 
 export const config = { path: '/api/apple-pay' }
