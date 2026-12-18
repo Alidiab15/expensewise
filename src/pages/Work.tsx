@@ -186,4 +186,161 @@ export default function Work() {
   const stepMonth = (delta: number) => {
     const [y, m] = monthKey.split('-').map(Number)
     const d = new Date(y, m - 1 + delta, 1)
-    setMonthKey(`${d.getFullYear()}-${pad2(d.getMonth() +
+    setMonthKey(`${d.getFullYear()}-${pad2(d.getMonth() + 1)}`)
+  }
+
+  return (
+    <>
+      <div className="between">
+        <h1>{t('work') || 'Work'}</h1>
+        <select value={job.id} onChange={(e) => setJobId(e.target.value)} style={{ width: 'auto' }}>
+          {jobs.map((j) => <option key={j.id} value={j.id}>{j.name}</option>)}
+        </select>
+      </div>
+
+      <div className="actions">
+        <button type="button" className={`btn ${tab === 'now' ? 'primary' : ''}`} onClick={() => setTab('now')}>⏱ Now</button>
+        <button type="button" className={`btn ${tab === 'shifts' ? 'primary' : ''}`} onClick={() => setTab('shifts')}>📅 Shifts</button>
+        <button type="button" className={`btn ${tab === 'settings' ? 'primary' : ''}`} onClick={() => setTab('settings')}>⚙️ Settings</button>
+      </div>
+
+      {tab === 'now' && (
+        <section className="card form" style={{ textAlign: 'center' }}>
+          <strong style={{ fontSize: 32, letterSpacing: 2 }}>{hh}:{mm}:{ss}</strong>
+          <small className="muted">
+            {clock ? `Started at ${clock.startTime}` : `${job.name} · ${money(Number(job.hourly_rate))}/h`}
+          </small>
+
+          <button
+            type="button"
+            className="btn primary"
+            onMouseDown={startHold}
+            onMouseUp={stopHold}
+            onMouseLeave={stopHold}
+            onTouchStart={startHold}
+            onTouchEnd={stopHold}
+            style={{ padding: '16px 24px', fontSize: 16 }}
+          >
+            {clock ? 'Hold to Clock Out' : 'Hold to Clock In'}
+            {holdProgress > 0 ? ` (${Math.round(holdProgress)}%)` : ''}
+          </button>
+
+          <div className="actions" style={{ justifyContent: 'center' }}>
+            <button type="button" className="btn small-btn" onClick={() => addQuickShift('08:00', '16:00', 'Morning')}>+ 08:00–16:00</button>
+            <button type="button" className="btn small-btn" onClick={() => addQuickShift('16:00', '23:00', 'Evening')}>+ 16:00–23:00</button>
+          </div>
+        </section>
+      )}
+
+      {tab === 'shifts' && (
+        <>
+          <section className="card form">
+            <div className="between">
+              <button type="button" className="btn small-btn" onClick={() => stepMonth(-1)}>◀</button>
+              <b>{monthKey}</b>
+              <button type="button" className="btn small-btn" onClick={() => stepMonth(1)}>▶</button>
+            </div>
+            <div className="between">
+              <span className="muted">{totalHours.toFixed(2)} h</span>
+              <b>{money(totalSalary)}</b>
+            </div>
+            <button type="button" className="btn primary" onClick={() => setShowAddShift(!showAddShift)}>
+              + Add Shift
+            </button>
+          </section>
+
+          {showAddShift && (
+            <form className="card form" onSubmit={handleSaveManualShift}>
+              <input type="date" value={sDate} onChange={(e) => setSDate(e.target.value)} required />
+              <div className="actions">
+                <input type="time" value={sStart} onChange={(e) => setSStart(e.target.value)} required />
+                <input type="time" value={sEnd} onChange={(e) => setSEnd(e.target.value)} required />
+              </div>
+              <select value={sType} onChange={(e) => setSType(e.target.value as ShiftType)}>
+                <option value="regular">Regular</option>
+                <option value="friday">Friday</option>
+                <option value="shabbat">Shabbat</option>
+                <option value="holiday">Holiday</option>
+              </select>
+              <input type="text" placeholder="Note (optional)" value={sNote} onChange={(e) => setSNote(e.target.value)} />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+
+          <section className="card">
+            {shiftMonthList.length ? (
+              <div className="list">
+                {shiftMonthList.map((s) => (
+                  <div key={s.id} className="row between">
+                    <div>
+                      <b>{s.shift_date} ({s.start_time}–{s.end_time})</b>
+                      <small className="muted">{Number(s.hours).toFixed(2)} h · {s.shift_type}{s.note ? ` · ${s.note}` : ''}</small>
+                    </div>
+                    <div className="actions">
+                      <b>{money(Number(s.earned))}</b>
+                      <button type="button" className="btn small-btn" onClick={() => deleteShift(s.id)}>🗑</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">{t('noData')}</p>
+            )}
+          </section>
+        </>
+      )}
+
+      {tab === 'settings' && (
+        <section className="card form">
+          <div className="between">
+            <b>{job.name}</b>
+            <button type="button" className="btn small-btn" onClick={() => setShowNewJob(!showNewJob)}>+ New Job</button>
+          </div>
+
+          {showNewJob && (
+            <form className="actions" onSubmit={createNewJob}>
+              <input type="text" placeholder="Job name" value={newJobName} onChange={(e) => setNewJobName(e.target.value)} required />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+
+          <div className="between">
+            <span>Hourly rate: <b>{money(Number(job.hourly_rate))}</b></span>
+            <button type="button" className="btn small-btn" onClick={() => setEditCard(editCard === 'rate' ? null : 'rate')}>✏️</button>
+          </div>
+          {editCard === 'rate' && (
+            <form
+              className="actions"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const val = Number(new FormData(e.currentTarget).get('rate'))
+                if (Number.isFinite(val) && val > 0) updateJobField({ hourly_rate: val })
+              }}
+            >
+              <input name="rate" type="number" step="0.1" defaultValue={job.hourly_rate} required />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+
+          <div className="between">
+            <span>Break minutes: <b>{job.break_minutes}</b></span>
+            <button type="button" className="btn small-btn" onClick={() => setEditCard(editCard === 'breaks' ? null : 'breaks')}>✏️</button>
+          </div>
+          {editCard === 'breaks' && (
+            <form
+              className="actions"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const val = Number(new FormData(e.currentTarget).get('brk'))
+                if (Number.isFinite(val) && val >= 0) updateJobField({ break_minutes: val })
+              }}
+            >
+              <input name="brk" type="number" step="1" defaultValue={job.break_minutes} required />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+        </section>
+      )}
+    </>
+  )
+}
