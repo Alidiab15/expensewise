@@ -317,4 +317,30 @@ export default function Work() {
                 if (Number.isFinite(val) && val > 0) updateJobField({ hourly_rate: val })
               }}
             >
-              <input name="rate" type="number" step="0.1" defaultValue={job.hourly_rate
+              <input name="rate" type="number" step="0.1" defaultValue={job.hourly_rate} required />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+
+          <div className="between">
+            <span>Break minutes: <b>{job.break_minutes}</b></span>
+            <button type="button" className="btn small-btn" onClick={() => setEditCard(editCard === 'breaks' ? null : 'breaks')}>✏️</button>
+          </div>
+          {editCard === 'breaks' && (
+            <form
+              className="actions"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const val = Number(new FormData(e.currentTarget).get('brk'))
+                if (Number.isFinite(val) && val >= 0) updateJobField({ break_minutes: val })
+              }}
+            >
+              <input name="brk" type="number" step="1" defaultValue={job.break_minutes} required />
+              <button className="btn primary">{t('save')}</button>
+            </form>
+          )}
+        </section>
+      )}
+    </>
+  )
+}
