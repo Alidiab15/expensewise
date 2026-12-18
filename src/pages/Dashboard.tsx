@@ -148,14 +148,14 @@ export default function Dashboard() {
             </div>
           </>
         ) : (
-          <p className="muted">{t('No budget set')}</p>
+          <p className="muted">No budget set</p>
         )}
       </section>
 
       {/* AI Insights Card */}
       <section className="card form">
         <div className="between">
-          <b>✨ {t('AI Insights')}</b>
+          <b>✨ AI Insights</b>
           <button type="button" className="btn small-btn" disabled={loadingTips} onClick={() => fetchTips(true)}>
             {loadingTips ? '...' : '🔄'}
           </button>
@@ -173,26 +173,26 @@ export default function Dashboard() {
             ))}
           </div>
         ) : (
-          <p className="muted">{loadingTips ? '...' : t('No data yet')}</p>
+          <p className="muted">{loadingTips ? '...' : 'No data yet'}</p>
         )}
       </section>
 
       <section className="card">
-        <h2>{t('Breakdown')}</h2>
+        <h2>Breakdown</h2>
         <Breakdown rows={monthExpenses} />
       </section>
 
       <section className="card">
         <div className="between">
           <h2>{t('recent')}</h2>
-          <Link to="/expenses">{t('See all')}</Link>
+          <Link to="/expenses">See all</Link>
         </div>
         {monthExpenses.length ? (
           <div className="list">
             {monthExpenses.slice(0, 5).map((e) => <Row key={e.id} e={e} />)}
           </div>
         ) : (
-          <p className="muted">{t('No data yet')}</p>
+          <p className="muted">No data yet</p>
         )}
       </section>
     </>
